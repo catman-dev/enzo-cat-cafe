@@ -1,0 +1,84 @@
+---
+import SectionTitle from "./SectionTitle.astro";
+
+const menuCategories = [
+  {
+    title: "Coffee",
+    items: [
+      { name: "Espresso", price: 120 },
+      { name: "Americano", price: 130 },
+      { name: "Latte", price: 160 },
+      { name: "Cappuccino", price: 160 },
+      { name: "Mocha", price: 175 },
+    ],
+  },
+  {
+    title: "Non-Coffee",
+    items: [
+      { name: "Matcha Latte", price: 170 },
+      { name: "Chocolate", price: 160 },
+      { name: "Iced Tea", price: 120 },
+    ],
+  },
+  {
+    title: "Bagels",
+    items: [
+      { name: "Plain", price: 90 },
+      { name: "Everything", price: 100 },
+      { name: "Sesame", price: 100 },
+    ],
+  },
+  {
+    title: "Spreads",
+    items: [
+      { name: "Cream Cheese", price: 40 },
+      { name: "Garlic Butter", price: 35 },
+      { name: "Honey", price: 30 },
+    ],
+  },
+  {
+    title: "Add-ons",
+    items: [
+      { name: "Oat Milk", price: 30 },
+      { name: "Extra Shot", price: 35 },
+    ],
+  },
+];
+---
+
+<section id="menu" class="py-24 md:py-32 bg-white">
+  <div class="container mx-auto px-4">
+    <SectionTitle
+      title="Our Menu"
+      subtitle="Thoughtfully curated coffee, bagels, and beverages"
+      className="mb-16"
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-12 mb-12">
+      {menuCategories.map((category) => (
+        <div class="space-y-6">
+          <h3 class="text-2xl font-bold text-black border-b-2 border-black pb-3">
+            {category.title}
+          </h3>
+
+          <ul class="space-y-4">
+            {category.items.map((item) => (
+              <li class="flex justify-between items-baseline gap-4">
+                <span class="text-gray-800 font-medium flex-grow">{item.name}</span>
+                <span class="text-gray-600 text-sm font-semibold whitespace-nowrap">
+                  ₱{item.price}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+
+    <div class="max-w-2xl mx-auto text-center pt-8 border-t border-gray-200">
+      <p class="text-sm text-gray-600 italic">
+        Prices may change. Ask barista for seasonal specials.
+      </p>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,77 @@
+---
+import SectionTitle from "./SectionTitle.astro";
+
+const galleryItems = [
+  {
+    id: 1,
+    caption: "Quiet Corners",
+    image:
+      "https://images.unsplash.com/photo-1495521821757-a1efb6729352?w=600&h=400&fit=crop",
+  },
+  {
+    id: 2,
+    caption: "Brew Bar",
+    image:
+      "https://images.pexels.com/photos/6268/restaurant-coffee-espresso-professional.jpg?_gl=1*1ghtwjb*_ga*MjAyOTY0NzgyMS4xNzcyMzA3MzIz*_ga_8JE65Q40S6*czE3NzIzMDczMjMkbzEkZzEkdDE3NzIzMDczOTEkajU2JGwwJGgw",
+  },
+  {
+    id: 3,
+    caption: "Cat Lounge",
+    image:
+      "https://images.unsplash.com/photo-1574158622682-e40e69881006?w=600&h=400&fit=crop",
+  },
+  {
+    id: 4,
+    caption: "Cozy Seating",
+    image:
+      "https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=600&h=400&fit=crop",
+  },
+  {
+    id: 5,
+    caption: "Espresso Moment",
+    image:
+      "https://images.unsplash.com/photo-1509042239860-f550ce710b93?w=600&h=400&fit=crop",
+  },
+  {
+    id: 6,
+    caption: "Feline Friends",
+    image:
+      "https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=600&h=400&fit=crop",
+  },
+];
+---
+
+<section id="gallery" class="py-24 md:py-32 bg-white">
+  <div class="container mx-auto px-4">
+    <SectionTitle
+      title="Gallery"
+      subtitle="A visual journey through Enzo Cat Cafe"
+      className="mb-16"
+    />
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {galleryItems.map((item) => (
+        <div class="group relative overflow-hidden aspect-square cursor-pointer">
+          <img
+            src={item.image}
+            alt={item.caption}
+            loading="lazy"
+            class="w-full h-full object-cover transition-all duration-500 scale-100 grayscale-[30%] group-hover:scale-110 group-hover:grayscale-0"
+          />
+
+          <div class="absolute inset-0 bg-black opacity-0 transition-opacity duration-300 group-hover:opacity-30"></div>
+
+          <div class="absolute inset-0 flex items-center justify-center opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+            <p class="text-white text-lg font-semibold text-center px-4">
+              {item.caption}
+            </p>
+          </div>
+
+          <div class="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black to-transparent p-4">
+            <p class="text-white text-sm font-medium">{item.caption}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
